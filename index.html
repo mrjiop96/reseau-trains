@@ -1,8 +1,45 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Essai des trains</title><meta name="claude:search" content="Simulateur d'un réseau de trains miniatures HO de 3 × 2 m, vu de dessus. Quatre trains roulent seuls avec feux, aiguillages et capteurs. On peut changer la vitesse, mettre un train en panne ou l'envoyer au triage."><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="simu.css"></head><body>
-<header><h1>Essai des trains</h1><p>Réseau miniature HO de 3 × 2 m. Quatre trains roulent tout seuls sans se toucher. <a href="essai.html"><b>Commencer par la petite boucle d'essai</b></a></p></header>
-<main><div class="barre"><button id="lecture">Pause</button><span role="group" aria-label="Vitesse"><button data-x="1">Vitesse réelle</button><button data-x="3">× 3</button><button data-x="8">× 8</button></span><output id="chocs"></output></div>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Réseau de trains miniatures</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="construire.css"><link rel="stylesheet" href="simu.css"><link rel="stylesheet" href="onglets.css"></head><body>
+<header><h1>Réseau de trains miniatures</h1><div class="onglets" role="navigation" aria-label="Pages"><a href="#grand-reseau">Grand réseau</a><a href="#petite-boucle">Petite boucle</a></div></header>
+<main><div class="vue" id="vue-grand-reseau"><p>Réseau HO de 3 × 2 m. Quatre trains roulent tout seuls sans se toucher.</p><div class="barre"><button id="lecture">Pause</button><span role="group" aria-label="Vitesse"><button data-x="1">Vitesse réelle</button><button data-x="3">× 3</button><button data-x="8">× 8</button></span><output id="chocs"></output></div>
 <svg id="plan" role="img" aria-label="Réseau avec les trains en mouvement"></svg><div id="legende"></div>
 <div class="cols"><section><h2>Les trains</h2><div id="trains"></div></section>
 <section><h2>Ce qui a été testé</h2><table><tbody id="tests"></tbody></table>
-<p>Essaie : mets un train en panne et regarde les autres s'arrêter au feu rouge derrière lui.</p></section></div></main>
-<script src="donnees.js"></script><script src="moteur.js"></script><script src="simu.js"></script></body></html>
+<p>Essaie : mets un train en panne et regarde les autres s'arrêter au feu rouge derrière lui.</p></section></div></div>
+<div class="vue" id="vue-petite-boucle" hidden><p>Le premier montage à faire : un ovale, une voie pour se croiser et deux aiguillages à moteur. Tient sur un panneau de 250 × 122 cm, sans rien couper.</p>
+<section class="etape"><h2>1. Les rails</h2><figure class="plan"><svg id="dessin" role="img" aria-label="Plan de la boucle d'essai"></svg><figcaption>M1 et M2 : les deux moteurs, du côté extérieur. Point noir : les deux fils du courant, un par rail. Aucune coupure de rail pour cet essai. Pose les rails sans les visser fort : tu les reprendras.</figcaption></figure>
+<div class="table droite"><table id="rails"><thead><tr><th>Réf.</th><th>Pièce</th><th>Nombre</th><th>Resservira dans le grand</th></tr></thead><tbody></tbody></table></div><p id="total"></p></section>
+
+<section class="etape"><h2>2. Comment un moteur d'aiguillage se pilote</h2>
+<p>Dans le moteur Piko 55271, un aimant électrique tire les lames d'un côté ou de l'autre. Il suffit d'un coup de courant très court. L'Arduino ne peut pas le faire en direct : le moteur demande jusqu'à 0,7 A sous 14 à 16 V, et ça grillerait une patte de l'Arduino.</p>
+<p>On met donc un <b>décodeur d'aiguillages</b> entre les deux. Voici le chemin de l'ordre :</p>
+<ol><li>Tu demandes « aiguillage 1, à gauche ».</li><li>L'Arduino envoie cet ordre dans les rails, comme pour une locomotive.</li><li>Le décodeur, relié aux rails par deux fils, reconnaît le numéro 1.</li><li>Il donne le coup de courant au moteur, pris sur son propre transformateur.</li></ol>
+<p>Un décodeur commande 4 moteurs. Un seul suffit ici, trois pour les 12 aiguillages du grand réseau.</p></section>
+
+<section class="etape"><h2>3. Ce qu'il faut acheter</h2>
+<div class="table"><table><thead><tr><th>Quoi</th><th>Nombre</th><th>Prix environ</th><th>À savoir</th></tr></thead><tbody>
+<tr><td>Carte EX-MotorShield8874</td><td>1</td><td>37 €</td><td>Elle s'emboîte sur l'Arduino et alimente les rails.</td></tr>
+<tr><td>Bloc 15 V continu, 4 à 5 A</td><td>1</td><td>non relevé</td><td>Pour la carte. Fiche ronde de 2,1 mm, plus au centre.</td></tr>
+<tr><td>Moteur Piko 55271</td><td>2</td><td>58 €</td><td>Se visse sur l'aiguillage, d'un côté ou de l'autre.</td></tr>
+<tr><td>Décodeur LDT S-DEC-4, version DC (910212)</td><td>1</td><td>32 €</td><td>La version MM ne comprend pas l'Arduino.</td></tr>
+<tr><td>Transformateur de train, 14 à 16 V alternatif</td><td>1</td><td>non relevé</td><td>Pour les moteurs seulement. Ne le relie jamais aux rails.</td></tr></tbody></table></div>
+<p>Tout ce matériel resservira dans le grand réseau.</p>
+<div class="danger"><h3>À demander au vendeur avant de payer</h3><p>« Le décodeur LDT S-DEC-4-DC va-t-il bien avec le moteur Piko 55271 ? » La notice Piko demande du courant alternatif et le décodeur fabrique lui-même ses impulsions. Je n'ai pas trouvé de confirmation écrite.</p><p>Demande aussi si ta locomotive a un décodeur DCC. Sans lui, elle peut griller sur ces rails.</p></div></section>
+
+<section class="etape"><h2>4. Les essais, dans l'ordre</h2><ul class="taches">
+<li>L'Arduino seul, en USB sur le PC : le logiciel DCC-EX 5.4.22 est installé et répond (fait le 30 décembre 2026).</li>
+<li>La carte sur l'Arduino, avec le bloc 15 V. La sortie A (MAIN) va aux deux fils des rails.</li>
+<li>Une locomotive seule fait 10 tours, avance, recule et s'arrête.</li>
+<li>Pousse les deux aiguillages au doigt : la locomotive passe par les deux voies sans s'arrêter.</li>
+<li>Courant coupé, branche le décodeur : deux fils vers les rails, deux vers son transformateur, puis M1 et M2 sur ses sorties. Suis sa notice pour lui apprendre son numéro.</li>
+<li>Commande M1 puis M2, 20 fois chacun. Les lames doivent se coller à fond à chaque fois. Un moteur qui chauffe ou qui bourdonne : coupe tout de suite.</li>
+<li>Deux locomotives en même temps, chacune avec sa vitesse. Fais-les se croiser sur l'évitement.</li></ul>
+<p>Les ordres à envoyer à l'Arduino pour les aiguillages, si le décodeur a appris le numéro 1 :</p>
+<pre>&lt;T 1 DCC 1 0&gt;   déclare l'aiguillage M1 (à refaire à chaque allumage)
+&lt;T 2 DCC 1 1&gt;   déclare l'aiguillage M2 (à refaire à chaque allumage)
+&lt;T 1 T&gt;         M1 dévie vers l'évitement
+&lt;T 1 C&gt;         M1 revient tout droit</pre>
+<p>Si un moteur fait l'inverse, échange ses deux fils de commande.</p>
+<div class="essai"><h3>Réussi quand</h3><p>Deux trains se croisent dix fois de suite, aiguillages commandés, sans dérailler. Pour que ça se fasse tout seul, il faudra ensuite des capteurs et le Raspberry : c'est l'étape d'après.</p></div></section>
+<div class="sources"><p>Sources : <a href="https://modellbahnshop-lausitz.de/wp-content/uploads/Anleitung-Weichenantrieb-55271.pdf">notice du moteur Piko 55271</a>, <a href="https://www.ldt-infocenter.com/dokuwiki/doku.php?id=en:s-dec-4">décodeur LDT S-DEC-4</a>, <a href="https://dcc-ex.com/reference/software/command-summary-consolidated.html">ordres DCC-EX</a>, <a href="https://dcc-ex.com/reference/hardware/motorboards/ex-motor-shield-8874.html">carte EX-MotorShield8874</a>. Prix relevés le 30 décembre 2026, hors livraison.</p></div>
+</div></main>
+<script src="onglets.js"></script><script src="donnees.js"></script><script src="moteur.js"></script><script src="simu.js"></script><script src="essai-donnees.js"></script><script src="essai.js"></script></body></html>

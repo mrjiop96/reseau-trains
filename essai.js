@@ -1,3 +1,4 @@
+{ // bloc : les noms ne se melangent pas avec ceux du simulateur
 // Dessin et liste des rails de la petite boucle, coches enregistrees.
 const E = window.ESSAI, svg = document.getElementById('dessin');
 const el = (n, a, t) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
@@ -20,3 +21,4 @@ document.getElementById('total').innerHTML = `<b>${E.poses.length} pièces, envi
 let memo = {}; try { memo = JSON.parse(localStorage.getItem('train-essai')) || {}; } catch { /* rien */ }
 document.querySelectorAll('.taches li').forEach((li, i) => { li.innerHTML = `<label><input type="checkbox" data-i="${i}"${memo[i] ? ' checked' : ''}><span>${li.innerHTML}</span></label>`; });
 document.addEventListener('change', e => { memo[e.target.dataset.i] = e.target.checked; try { localStorage.setItem('train-essai', JSON.stringify(memo)); } catch { /* prive */ } });
+}
