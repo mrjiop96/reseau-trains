@@ -1,0 +1,10 @@
+:root{--fond:#eef1ec;--encre:#1f2a24;--doux:#5b6a61;--trait:#c7d0c8;--table:#dfe6da}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:0 20px}header{padding-top:24px}h1{margin:0;font-size:30px}header p{margin:2px 0 14px;color:var(--doux)}
+figure{margin:0}svg{width:100%;height:auto;display:block}#legende{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 0 4px}#legende span{display:flex;align-items:center;gap:8px}#legende i{width:26px;height:6px;border-radius:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;padding-bottom:40px}h2{font-size:19px;margin:22px 0 8px}ul,ol{margin:0;padding-left:22px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--trait)}th:last-child,td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+a{color:#1f62a8}.alerte{margin:16px 0 0;padding:12px 16px;border:1px solid #d9b24a;background:#fbf1d3;border-radius:6px}
+.large{overflow-x:auto}#achats{min-width:820px}#achats td,#achats th{text-align:left;padding-right:14px;vertical-align:top}#achats td:nth-child(n+5),#achats th:nth-child(n+5){text-align:right;white-space:nowrap}#somme{font-size:18px}
+.gauche td{text-align:left!important}.gauche td:first-child{font-weight:600;width:36%}#achats a{white-space:nowrap}

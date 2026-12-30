@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Essai des trains</title><meta name="claude:search" content="Simulateur d'un réseau de trains miniatures HO de 3 × 2 m, vu de dessus. Quatre trains roulent seuls avec feux, aiguillages et capteurs. On peut changer la vitesse, mettre un train en panne ou l'envoyer au triage."><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="simu.css"></head><body>
+<header><h1>Essai des trains</h1><p>Réseau miniature HO de 3 × 2 m. Quatre trains roulent tout seuls sans se toucher.</p></header>
+<main><div class="barre"><button id="lecture">Pause</button><span role="group" aria-label="Vitesse"><button data-x="1">Vitesse réelle</button><button data-x="3">× 3</button><button data-x="8">× 8</button></span><output id="chocs"></output></div>
+<svg id="plan" role="img" aria-label="Réseau avec les trains en mouvement"></svg><div id="legende"></div>
+<div class="cols"><section><h2>Les trains</h2><div id="trains"></div></section>
+<section><h2>Ce qui a été testé</h2><table><tbody id="tests"></tbody></table>
+<p>Essaie : mets un train en panne et regarde les autres s'arrêter au feu rouge derrière lui.</p></section></div></main>
+<script src="donnees.js"></script><script src="moteur.js"></script><script src="simu.js"></script></body></html>
