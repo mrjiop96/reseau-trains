@@ -1,0 +1,28 @@
+/* Guide d'atelier : complete style.css. Lisible a bout de bras, imprimable. */
+body{font-size:17px}h1{font-size:34px;line-height:1.15}h2{font-size:26px;margin:0 0 6px}h3{font-size:18px;margin:26px 0 6px}
+header p{max-width:70ch}
+nav{position:sticky;top:0;z-index:2;background:var(--fond);border-bottom:1px solid var(--trait)}
+nav ol{max-width:1240px;margin:auto;padding:8px 20px;list-style:none;display:flex;gap:4px 18px;overflow-x:auto}
+nav li{margin:0;flex:none}nav a{color:var(--encre);text-decoration:none;display:block;padding:4px 0;border-bottom:4px solid var(--trait)}
+nav a:hover{border-color:var(--doux)}nav a.fait{border-color:#23804a}nav a small{color:var(--doux);font-variant-numeric:tabular-nums}
+.etape{padding:34px 0 10px;border-bottom:1px solid var(--trait);scroll-margin-top:50px}.etape>p{max-width:72ch;margin:4px 0 12px}
+.taches{list-style:none;padding:0;margin:6px 0;max-width:78ch}.taches li{margin:0}
+.taches label{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:#23804a}
+.taches input:checked+span{color:var(--doux);text-decoration:line-through}
+:focus-visible{outline:3px solid #1f62a8;outline-offset:2px}
+.essai{margin:18px 0;padding:14px 18px;background:#dcebdd;border-left:8px solid #23804a;max-width:80ch}.essai h3{margin:0 0 4px}
+.danger{margin:18px 0;padding:14px 18px;background:#f8dfdc;border-left:8px solid #b3261e;max-width:80ch}.danger h3{margin:0 0 4px}.essai p,.danger p{margin:4px 0}
+.table{overflow-x:auto}.table table{font-variant-numeric:tabular-nums}.table th,.table td{text-align:left;padding-right:16px;vertical-align:top}
+.table.droite td:nth-child(n+3),.table.droite th:nth-child(n+3){text-align:right}
+.pose td:first-child{font-weight:700}.pose td:first-child label{display:flex;gap:10px;align-items:center;cursor:pointer}.pose tr.ok td{color:var(--doux)}
+.iso{color:#b3261e;font-weight:600}.stock{width:68px;font:inherit;padding:3px 6px;text-align:right;border:1px solid #8d9a91;border-radius:4px;background:#fff}
+figure{margin:14px 0}figure svg{border-radius:4px}figcaption{color:var(--doux);max-width:80ch;padding-top:6px}
+button{font:inherit;padding:8px 16px;border:1px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre);cursor:pointer}button:hover{background:var(--table)}
+pre{background:#1f2a24;color:#eef1ec;padding:12px 16px;border-radius:4px;overflow-x:auto;max-width:80ch;font-size:15px}
+.sources{padding:24px 0 50px;color:var(--doux);max-width:80ch}
+@media(max-width:700px){body{font-size:16px}h1{font-size:27px}.plan{overflow-x:auto}.plan svg{width:900px}}
+@media print{@page{margin:12mm}body{background:#fff;font-size:11pt}nav,button{display:none}.etape{break-before:page;border:0;padding-top:0}
+tr,.essai,.danger,.taches li,figure{break-inside:avoid}.table{overflow:visible}thead{display:table-header-group}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.pose td:nth-child(3),.pose td:nth-child(4){white-space:nowrap}
+@media print{h3{break-after:avoid}.etape:first-of-type{break-before:auto}.pose td,.pose th{padding-top:3px;padding-bottom:3px}.taches label{padding:5px 0}}
